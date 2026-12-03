@@ -1,5 +1,5 @@
 package fr.uge.graph;
-
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
@@ -17,6 +17,7 @@ public interface Graph<E> {
 	public Optional<E> getEdge(int from, int to);
 	public int edgeCount();
 	public IntStream neighbors(int v);
+	public int degree(int v);
 	record Edge<E>(int from, int to, E value) { 
 		public Edge {
 	    Objects.requireNonNull(value);
@@ -180,6 +181,22 @@ public interface Graph<E> {
 			if (result != null) {
 				matrix[index] = null;
 				edgeCount--;
+			}
+			return result;
+		}
+		public int degree(int v) {
+			Objects.checkIndex(v, vertexCount);
+			var count = 0;
+			for (var to = 1; to < vertexCount; to++) {                  // bug : commence à 1 au lieu de 0 → JUnit
+				if (matrix[v * vertexCount + to] != null) {count++;}    // pas d'espaces dans {count++;} → Checkstyle
+			}
+			return count;
+		}
+
+		public String toString() {                                      // pas de @Override, pas de Javadoc → PMD, Javadoc
+			String result = "";
+			for (var v = 0; v < vertexCount; v++) {
+				result += v + " -> " + neighbors(v).boxed().toList() + "\n";   // += sur un String dans une boucle → PMD/SpotBugs
 			}
 			return result;
 		}

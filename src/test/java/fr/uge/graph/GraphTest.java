@@ -1399,5 +1399,13 @@ public final class GraphTest {
 
       assertEquals(List.of(new Graph.Edge<>(0, 3, "c")), edges);
     }
+    
+    @Test
+    public void degreeCountsAllNeighbors() {
+    	var graph = Graph.<String>of(3);
+    	graph.addEdge(0, 0, "a");
+    	graph.addEdge(0, 2, "b");
+    	assertEquals(2, graph.degree(0));
+    }
   }
 }
